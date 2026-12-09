@@ -67,7 +67,7 @@
       "end": "Present",
       "bullets": [
         "Partner with key stakeholders, data scientists, and actuaries to build the roadmap for model deployments, serving as their trusted engineering partner and coaching engineers across lines of business to raise engineering standards.",
-        "Partnered with data scientists to implement GLM and GBM pricing models in production.",
+        "Partnered with data scientists to implement GLM and GBM pricing models in production, with model monitoring.",
         "Established governed, production-grade delivery within two weeks on an inherited team with no testing or release controls: CI/CD pipelines, code-quality gates, and production-release controls.",
         "Hired four engineers directly and lead a team of five, mixing junior and senior engineers.",
     "Rolled out Claude Code workflows across the full delivery lifecycle (deployment, validation, and test generation) to speed up development for junior and senior engineers alike, with a human in the loop at every stage: engineers review and approve AI output, and data science signs off on validation.",
