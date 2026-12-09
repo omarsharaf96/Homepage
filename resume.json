@@ -24,7 +24,9 @@
         "Generative AI",
         "RAG",
         "LLM Applications",
+        "GLM and GBM Model Implementation",
         "MLOps",
+        "Model Monitoring",
         "Real-time & Batch Model Deployment"
       ]
     },
@@ -66,6 +68,7 @@
       "end": "Present",
       "bullets": [
         "Partner with key stakeholders, data scientists, and actuaries to build the roadmap for model deployments, serving as their trusted engineering partner and coaching engineers across lines of business to raise engineering standards.",
+        "Partner with data scientists to implement GLM and GBM pricing models in production, with model monitoring.",
         "Established governed, production-grade delivery within two weeks on an inherited team with no testing or release controls: CI/CD pipelines, code-quality gates, and production-release controls.",
         "Hired four engineers directly and lead a team of five, mixing junior and senior engineers.",
     "Rolled out Claude Code workflows across the full delivery lifecycle (deployment, validation, and test generation) to speed up development for junior and senior engineers alike, with a human in the loop at every stage: engineers review and approve AI output, and data science signs off on validation.",
@@ -143,13 +146,13 @@
   ],
   "education": [
     {
-      "degree": "M.S., Data Science (in progress)",
+      "degree": "Master of Science in Data Science (in progress)",
       "school": "Central Connecticut State University",
       "start": "Jan 2022",
       "end": "Present"
     },
     {
-      "degree": "B.A., Economics",
+      "degree": "Bachelor of Arts in Economics",
       "school": "University of Connecticut",
       "start": "Aug 2014",
       "end": "Dec 2019"
