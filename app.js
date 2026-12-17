@@ -2,31 +2,47 @@
 const navToggle = document.getElementById('nav-toggle');
 const navDrawer = document.getElementById('nav-drawer');
 const navBackdrop = document.getElementById('nav-backdrop');
-const navLinks = document.getElementById('nav-links');
 const siteNav = document.getElementById('site-nav');
 
-function setNavOpen(open) {
-  if (!navDrawer || !navToggle) return;
+const mobileNav = window.matchMedia('(max-width: 900px)');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const supportsObserver = typeof IntersectionObserver === 'function';
+
+function setNavOpen(open, restoreFocus = false) {
+  if (restoreFocus) navToggle.focus({ preventScroll: true });
   navDrawer.classList.toggle('open', open);
+  navDrawer.inert = mobileNav.matches && !open;
   navToggle.setAttribute('aria-expanded', open);
   navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  if (navBackdrop) {
-    navBackdrop.classList.toggle('open', open);
-    navBackdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
-  }
+  navBackdrop?.classList.toggle('open', open);
   document.body.classList.toggle('nav-open', open);
+  if (open) navDrawer.querySelector('a')?.focus({ preventScroll: true });
 }
 
-function closeNav() { setNavOpen(false); }
-
-if (navToggle && navDrawer) {
-  navToggle.addEventListener('click', () => setNavOpen(!navDrawer.classList.contains('open')));
-  if (navBackdrop) navBackdrop.addEventListener('click', closeNav);
-  if (navLinks) navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeNav));
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && navDrawer.classList.contains('open')) closeNav();
+if (siteNav && navToggle && navDrawer) {
+  const isOpen = () => navToggle.getAttribute('aria-expanded') === 'true';
+  navToggle.addEventListener('click', () => setNavOpen(!isOpen()));
+  navBackdrop?.addEventListener('click', () => setNavOpen(false, true));
+  navDrawer.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link || !isOpen() || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    const target = document.getElementById(link.hash.slice(1));
+    target?.focus({ preventScroll: true });
+    setNavOpen(false, !target);
   });
-  window.addEventListener('resize', () => { if (window.innerWidth > 900) closeNav(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && isOpen()) setNavOpen(false, true);
+  });
+  document.addEventListener('focusin', e => {
+    if (isOpen() && e.target !== navToggle && !navDrawer.contains(e.target)) {
+      setNavOpen(false);
+    }
+  });
+  mobileNav.addEventListener('change', () => {
+    setNavOpen(false, mobileNav.matches && navDrawer.contains(document.activeElement));
+  });
+  setNavOpen(false);
+  siteNav.classList.add('has-mobile-menu');
 }
 
 // Nav shadow on scroll
@@ -36,15 +52,18 @@ if (siteNav) {
   window.addEventListener('scroll', onScroll, { passive: true });
 }
 
-// Reveal on scroll
-const obs = new IntersectionObserver(entries => {
-  entries.forEach((e, i) => {
-    if (e.isIntersecting) {
-      setTimeout(() => e.target.classList.add('visible'), i * 60);
-    }
-  });
-}, { threshold: 0.08 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+// Content starts visible. Enable the effect only after observation is ready.
+if (supportsObserver && !reduceMotion) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, index) => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      setTimeout(() => entry.target.classList.add('visible'), index * 60);
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  document.documentElement.classList.add('has-reveals');
+}
 
 // Active nav tab follows the section in view. Sections without a tab (logo strip,
 // tech stack) keep the previous tab lit; the last tab wins at the bottom of the page.
@@ -97,32 +116,27 @@ if (tabSections.length) {
   spy();
 }
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(pointer: fine)').matches;
 
 function countUp(el) {
   const target = Number(el.dataset.count);
-  const suffix = el.dataset.suffix || '';
-  const accent = el.classList.contains('accent');
-  if (reduceMotion || Number.isNaN(target)) {
-    el.innerHTML = target + (suffix ? `<span class="plus">${suffix}</span>` : '');
-    return;
-  }
+  if (!Number.isFinite(target)) return;
+  const valueNode = el.firstChild;
+  if (valueNode?.nodeType !== Node.TEXT_NODE) return;
   const duration = 1100;
   const start = performance.now();
   const tick = now => {
     const t = Math.min(1, (now - start) / duration);
     const eased = 1 - Math.pow(1 - t, 3);
     const value = Math.round(target * eased);
-    el.className = 'stat-num' + (accent ? ' accent' : '');
-    el.innerHTML = value + (suffix ? `<span class="plus">${suffix}</span>` : '');
+    valueNode.textContent = value;
     if (t < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
 }
 
 const statEls = document.querySelectorAll('.stat-num[data-count]');
-if (statEls.length) {
+if (supportsObserver && !reduceMotion && statEls.length) {
   const statObs = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
@@ -156,6 +170,7 @@ if (contactForm) {
     const mailto = `mailto:omarsharaf96@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.location.href = mailto;
   });
+  contactForm.hidden = false;
 }
 
 // Keep "N+ years" copy current: whole years elapsed since the YYYY-MM in data-years-since.
