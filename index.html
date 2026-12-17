@@ -35,11 +35,11 @@
       <span class="nav-drawer-brand">Omar Sharaf</span>
     </div>
     <ul class="nav-links" id="nav-links">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#home">Home<span class="nav-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="#experience">Experience<span class="nav-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="#skills">Skills<span class="nav-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="#education">Education<span class="nav-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="#contact">Contact<span class="nav-arrow" aria-hidden="true">→</span></a></li>
     </ul>
     <div class="nav-drawer-footer">
       <a href="#contact" class="btn btn-dark nav-drawer-cta">Get in Touch</a>
@@ -54,10 +54,10 @@
   </div>
 </nav>
 
-<main id="main-content">
+<main id="main-content" tabindex="-1">
 <div class="page">
 
-  <section class="hero" id="home">
+  <section class="hero" id="home" tabindex="-1">
     <svg class="hero-mesh" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <radialGradient id="meshA" cx="80%" cy="10%" r="55%">
@@ -120,11 +120,11 @@
       <div class="hero-stats">
         <div class="hero-photo-frame" id="hero-photo-frame">
           <div class="hero-photo">
-            <img class="hero-photo-img" src="assets/headshot.jpg" alt="Omar Sharaf" width="900" height="947" fetchpriority="high">
+            <img class="hero-photo-img" src="assets/headshot.jpg" alt="Omar Sharaf" width="900" height="948" fetchpriority="high">
           </div>
         </div>
         <div class="stat-mini-grid">
-          <div class="stat-box"><div class="stat-num" data-count="8" data-suffix="+" data-years-since="2018-06">8<span class="plus">+</span></div><div class="stat-label">Years Experience</div></div>
+          <div class="stat-box"><div class="stat-num" data-count="8" data-years-since="2018-06">8<span class="plus">+</span></div><div class="stat-label">Years Experience</div></div>
           <div class="stat-box"><div class="stat-num accent" data-count="4">4</div><div class="stat-label">Teams Led</div></div>
           <div class="stat-box"><div class="stat-num accent" data-count="4">4</div><div class="stat-label">GenAI Apps</div></div>
           <div class="stat-box"><div class="stat-num">2×</div><div class="stat-label">Models in Production</div></div>
@@ -250,7 +250,7 @@
   </section>
 
   <!-- EXPERIENCE -->
-  <section class="alt" id="experience">
+  <section class="alt" id="experience" tabindex="-1">
     <div class="sec-head reveal"><span class="sec-tag">Experience</span><div class="sec-line"></div></div>
     <h2 class="sec-title reveal">Where I've <span class="pop">Led</span></h2>
     <div class="timeline">
@@ -368,7 +368,7 @@
   </section>
 
   <!-- SKILLS -->
-  <section id="skills">
+  <section id="skills" tabindex="-1">
     <div class="sec-head reveal"><span class="sec-tag">Skills</span><div class="sec-line"></div></div>
     <h2 class="sec-title reveal">Core <span class="pop">Competencies</span></h2>
     <dl class="skill-list reveal">
@@ -405,7 +405,7 @@
   </section>
 
   <!-- EDUCATION -->
-  <section id="education">
+  <section id="education" tabindex="-1">
     <div class="sec-head reveal"><span class="sec-tag">Education</span><div class="sec-line"></div></div>
     <h2 class="sec-title reveal">Academic <span class="pop">Background</span></h2>
     <div class="grid-3 reveal">
@@ -440,7 +440,7 @@
   </section>
 
   <!-- CONTACT -->
-  <section class="alt" id="contact">
+  <section class="alt" id="contact" tabindex="-1">
     <div class="sec-head reveal"><span class="sec-tag">Contact</span><div class="sec-line"></div></div>
     <div class="contact-grid">
       <div class="reveal">
@@ -470,27 +470,27 @@
       </div>
 
       <div class="reveal">
-        <form id="contactForm" class="contact-form">
+        <form id="contactForm" class="contact-form" hidden>
           <div class="form-row">
             <div class="form-field">
               <label class="form-label" for="fname">Name</label>
-              <input id="fname" type="text" name="name" class="form-input" placeholder="Your name" required>
+              <input id="fname" type="text" autocomplete="name" class="form-input" placeholder="Your name" required>
             </div>
             <div class="form-field">
               <label class="form-label" for="femail">Email</label>
-              <input id="femail" type="email" name="email" class="form-input" placeholder="your@email.com" required>
+              <input id="femail" type="email" autocomplete="email" class="form-input" placeholder="your@email.com" required>
             </div>
           </div>
           <div class="form-field">
             <label class="form-label" for="fsubject">Subject</label>
-            <input id="fsubject" type="text" name="subject" class="form-input" placeholder="What's this about?" required>
+            <input id="fsubject" type="text" class="form-input" placeholder="What's this about?" required>
           </div>
           <div class="form-field">
             <label class="form-label" for="fmessage">Message</label>
-            <textarea id="fmessage" name="message" class="form-textarea" rows="6" placeholder="Tell me about your opportunity, project, or idea..." required></textarea>
+            <textarea id="fmessage" class="form-textarea" rows="6" placeholder="Tell me about your opportunity, project, or idea..." required></textarea>
           </div>
-          <button type="submit" class="btn-submit" id="submitBtn">Send Message →</button>
-          <div class="form-hint">Opens your email client to send the message.</div>
+          <button type="submit" class="btn-submit" aria-describedby="contact-hint">Compose Email →</button>
+          <div class="form-hint" id="contact-hint">Opens a draft in your email app. Nothing is sent until you send it there.</div>
         </form>
       </div>
     </div>
